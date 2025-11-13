@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoClimaCat - Presentació</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            overflow: hidden;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-header {
+            border-bottom: 3px solid #2a5298;
+   
+        }
+
+        .slide-header h1 {
+            color: #1e3c72;
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .slide-header .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            font-weight: 300;
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .diagram-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            flex: 1;
+            /* min-width: 250px; */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 1em;
+            line-height: 1.6;
+        }
+
+        .formula-box {
+            background: #f8f9fa;
+            border-left: 5px solid #2a5298;
+            padding: 25px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.3em;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+        }
+
+        .flow-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px 35px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1em;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .flow-arrow {
+            font-size: 3em;
+            color: #2a5298;
+            font-weight: bold;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .data-item {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #2196f3;
+            transition: all 0.3s;
+        }
+
+        .data-item:hover {
+            background: #2196f3;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .data-item .icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .data-item .label {
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .tech-stack {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 30px 0;
+        }
+
+        .tech-badge {
+            background: white;
+            border: 3px solid #2a5298;
+            padding: 20px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: #2a5298;
+            font-size: 1.2em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .navigation {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:hover {
+            background: #1e3c72;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            color: #999;
+            font-size: 1.2em;
+        }
+
+        .logo {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-weight: 700;
+            color: #2a5298;
+            font-size: 1.5em;
+        }
+
+        .icon-large {
+            font-size: 2em;
+            text-align: center;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .highlight {
+            color: #ffbdc6;
+            font-weight: 700;
+        }
+
+        .objectives-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .objective-item {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .objective-number {
+            background: #667eea;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: 700;
+            color: #2a5298;
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #2a5298;
+            z-index: 0;
+        }
+
+        .timeline-item {
+            background: white;
+            border: 4px solid #2a5298;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-phase {
+            font-weight: 700;
+            color: #2a5298;
+            font-size: 1.1em;
+        }
+
+        .timeline-duration {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .impact-card {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .impact-card .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .impact-card h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #1e3c72;
+        }
+
+        .cover-slide {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cover-slide h1 {
+            font-size: 4em;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .cover-slide .subtitle {
+            font-size: 1.8em;
+            font-weight: 300;
+            margin-bottom: 50px;
+        }
+
+        .cover-slide .description {
+            font-size: 1.3em;
+            max-width: 800px;
+            line-height: 1.8;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Slide 1: Portada -->
+        <div class="slide active cover-slide">
+            <div class="icon-large">🌍</div>
+            <h1>GeoClimaCat</h1>
+            <div class="subtitle">Sistema Integrat d'Anàlisi de Resiliència Territorial</div>
+            <div class="description">
+                Visor interactiu per avaluar la vulnerabilitat i resiliència de Catalunya davant el canvi climàtic
+            </div>
+        </div>
+
+        <!-- Slide 2: Context -->
+        <div class="slide">
+            <div class="logo">ICGC</div>
+            <div class="slide-header">
+                <h1>El Repte</h1>
+                <div class="subtitle">Catalunya davant el canvi climàtic</div>
+            </div>
+            <div class="slide-content">
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <span class="stat-number">+23%</span>
+                        <div class="stat-label">Precipitacions<br>torrencials</div>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">100+</span>
+                        <div class="stat-label">mm en 24h<br>(DANA)</div>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">🔴</span>
+                        <div class="stat-label">Risc<br>creixent</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>🎯 Necessitat</h3>
+                    <p>Eina unificada que relacioni <span class="highlight">geologia, sòl i clima</span> per avaluar la resiliència territorial de forma quantitativa i transparent</p>
+                </div>
+            </div>
+            <div class="slide-number">2 / 12</div>
+        </div>
+
+        <!-- Slide 3: Objectius -->
+        <div class="slide">
+            <div class="logo">ICGC</div>
+            <div class="slide-header">
+                <h1>Objectius</h1>
+                <div class="subtitle">Què volem aconseguir</div>
+            </div>
+            <div class="slide-content objectives-list">
+                <div class="objective-item">
+                    <div class="objective-number">1</div>
+                    <div>
+                        <strong>Visor interactiu</strong> amb capes geològiques, hidrològiques i d'usos del sòl
+                    </div>
+                </div>
+                <div class="objective-item">
+                    <div class="objective-number">2</div>
+                    <div>
+                        <strong>Indicadors ambientals</strong> quantitatius i validats científicament
+                    </div>
+                </div>
+                <div class="objective-item">
+                    <div class="objective-number">3</div>
+                    <div>
+                        <strong>Transparència total</strong> - Visualització de fórmules, dades i càlculs
+                    </div>
+                </div>
+                <div class="objective-item">
+                    <div class="objective-number">4</div>
+                    <div>
+                        <strong>Suport a la planificació</strong> territorial i polítiques d'adaptació
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">3 / 12</div>
+        </div>
+
+        <!-- Slide 4: Flux de dades -->
+        <div class="slide">
+            <div class="logo">ICGC</div>
+            <div class="slide-header">
+                <h1>Arquitectura del Sistema</h1>
+                <div class="subtitle">Del territori al visor</div>
+            </div>
+            <div class="slide-content">
+                <div class="flow-diagram">
+                    <div class="flow-box">📊 DADES<br><small>ICGC, ACA, Meteocat</small></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">⚙️ PROCESSAMENT<br><small>Indicadors + Models</small></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">🗺️ VISOR<br><small>MapLibre + Svelte</small></div>
+                </div>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="icon">🏔️</div>
+                        <div class="label">Geologia<br>1:25.000</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="icon">🌱</div>
+                        <div class="label">Edafologia<br>Textures</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="icon">💧</div>
+                        <div class="label">Hidrografia<br>Conques</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="icon">🌍</div>
+                        <div class="label">Usos sòl<br>MUC</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="icon">⛈️</div>
+                        <div class="label">Clima<br>Meteocat</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="icon">🏗️</div>
+                        <div class="label">Urbà<br>Copernicus</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">4 / 12</div>
+        </div>
+
+        <!-- Slide 5: Indicador IEP -->
+        <div class="slide">
+            <div class="logo">ICGC</div>
+            <div class="slide-header">
+                <h1>Indicador 1: IEP</h1>
+                <div class="subtitle">Índex d'Equilibri del Paisatge</div>
+            </div>
+            <div class="slide-content">
+                <div class="icon-large">⚖️</div>
+                <div class="formula-box">
+                    IEP = (Sòls naturals + Agrícoles) / (Urbanitzat + Impermeable)
+                </div>
+                <div class="diagram-container">
+                    <div class="card">
+                        <h3>📍 Què mesura</h3>
+                        <p>L'equilibri entre sòls naturals i artificialitzats</p>
+                    </div>
+                    <div class="card">
+                        <h3>📊 Interpretació</h3>
+                        <p>IEP < 1.0 → Desequilibri territorial<br>IEP > 2.0 → Equilibri molt alt</p>
+                    </div>
+                    <div class="card">
+                        <h3>🗂️ Fonts</h3>
+                        <p>MUC 2022<br>Copernicus HRL</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">5 / 12</div>
+        </div>
+
+        <!-- Slide 6: Indicador IVTI -->
+        <div class="slide">
+            <div class="logo">ICGC</div>
+            <div class="slide-header">
+                <h1>Indicador 2: IVTI</h1>
+                <div class="subtitle">Índex de Variació d'Impermeabilització</div>
+            </div>
+            <div class="slide-content">
+                <div class="icon-large">📈</div>
+                <div class="formula-box">
+                    IVTI = [(Impermeable₂₀₂₁ - Impermeable₂₀₀₉) / Impermeable₂₀₀₉] × 100
+                </div>
+                <div class="diagram-container">
+                    <div class="card">
+                        <h3>📍 Què mesura</h3>
+                        <p>Creixement temporal de superfícies impermeables</p>
+                    </div>
+                    <div class="card">
+                        <h3>⏱️ Períodes</h3>
+                        <p>2009-2018<br>2018-2022<br>Projecció 2030</p>
+                    </div>
+                    <div class="card">
+                        <h3>🎯 Utilitat</h3>
+                        <p>Identificar zones d'urbanització intensiva</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">6 / 12</div>
+        </div>
+
+        <!-- Slide 7: Indicador IRHP -->
+        <div class="slide">
+            <div class="logo">ICGC</div>
+            <div class="slide-header">
+                <h1>Indicador 3: IRHP</h1>
+                <div class="subtitle">Índex de Retenció Hídrica Potencial</div>
+            </div>
+            <div class="slide-content">
+                <div class="icon-large">💧</div>
+                <div class="formula-box">
+                    IRHP = K<sub>textura</sub> × K<sub>permeabilitat</sub> × K<sub>pendent</sub> × K<sub>vegetació</sub>
+                </div>
+                <div class="diagram-container">
+                    <div class="card">
+                        <h3>🌱 Textura sòl</h3>
+                        <p>Argila → 0.85<br>Franca → 0.65<br>Arenosa → 0.25</p>
+                    </div>
+                    <div class="card">
+                        <h3>🏔️ Geologia</h3>
+                        <p>Permeabilitat litològica segons mapa ICGC</p>
+                    </div>
+                    <div class="card">
+                        <h3>📐 Topografia</h3>
+                        <p>Pendent del MDT 2x2m</p>
+                    </div>
+                    <div class="card">
+                        <h3>🌳 Coberta</h3>
+                        <p>Densitat vegetal segons MUC</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">7 / 12</div>
+        </div>
+
+        <!-- Slide 8: Indicador IVI -->
+        <div class="slide">
+            <div class="logo">ICGC</div>
+            <div class="slide-header">
+                <h1>Indicador 4: IVI</h1>
+                <div class="subtitle">Índex de Vulnerabilitat a Inundacions</div>
+            </div>
+            <div class="slide-content">
+                <div class="icon-large">🌊</div>
+                <div class="formula-box">
+                    IVI = 0.30·F<sub>hidrològic</sub> + 0.25·F<sub>topogràfic</sub> + 0.20·F<sub>impermeabilització</sub> + 0.15·F<sub>precipitació</sub> + 0.10·F<sub>drenatge</sub>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <p style="font-size: 1.2em; color: #666; margin-bottom: 20px;">Model multi-criteri (AHP) que combina 5 factors</p>
+                </div>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="icon">🏞️</div>
+                        <div class="label">Distància<br>riu</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="icon">⛰️</div>
+                        <div class="label">Pendent +<br>Altitud</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="icon">🏗️</div>
+                        <div class="label">Superfícies<br>impermeables</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="icon">☔</div>
+                        <div class="label">Intensitat<br>pluja</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="icon">〰️</div>
+                        <div class="label">Xarxa<br>drenatge</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">8 / 12</div>
+        </div>
+
+        <!-- Slide 9: Tecnologia -->
+        <div class="slide">
+            <div class="logo">ICGC</div>
+            <div class="slide-header">
+                <h1>Stack Tecnològic</h1>
+                <div class="subtitle">Tecnologies modernes i eficients</div>
+            </div>
+            <div class="slide-content">
+                <div class="tech-stack">
+                    <div class="tech-badge">Svelte</div>
+                    <div class="tech-badge">MapLibre GL</div>
+                    <div class="tech-badge">PostGIS</div>
+                </div>
+                <div class="tech-stack">
+                    <div class="tech-badge">Python</div>
+                    <div class="tech-badge">FastAPI</div>
+                    <div class="tech-badge">D3.js</div>
+                </div>
+                <div class="diagram-container" style="margin-top: 40px;">
+                    <div class="card">
+                        <h3>⚡ Frontend</h3>
+                        <p>Interfície reactiva amb Svelte<br>Mapes interactius MapLibre<br>Gràfics dinàmics D3</p>
+                    </div>
+                    <div class="card">
+                        <h3>🔧 Backend</h3>
+                        <p>API REST amb FastAPI<br>PostgreSQL + PostGIS<br>Processament Python/GDAL</p>
+                    </div>
+                    <div class="card">
+                        <h3>📊 Dades</h3>
+                        <p>Tiles vectorials (MVT)<br>GeoJSON dinàmic<br>Cache intelligent</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">9 / 12</div>
+        </div>
+
+        <!-- Slide 10: Transparència -->
+        <div class="slide">
+            <div class="logo">ICGC</div>
+            <div class="slide-header">
+                <h1>Transparència Total</h1>
+                <div class="subtitle">Cada resultat és traçable</div>
+            </div>
+            <div class="slide-content">
+                <div class="icon-large">🔍</div>
+                <div class="diagram-container">
+                    <div class="card">
+                        <h3>📋 Fonts de dades</h3>
+                        <p>Visualitza d'on ve cada capa utilitzada en el càlcul</p>
+                    </div>
+                    <div class="card">
+                        <h3>🧮 Fórmules</h3>
+                        <p>Veure la fórmula exacta aplicada pas a pas</p>
+                    </div>
+                    <div class="card">
+                        <h3>📈 Resultats</h3>
+                        <p>Valors numèrics detallats per zona</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 40px; font-size: 1.3em; color: #666;">
+                    <p><strong>L'usuari pot entendre</strong> com s'ha generat cada indicador i validar els resultats</p>
+                </div>
+            </div>
+            <div class="slide-number">10 / 12</div>
+        </div>
+
+        <!-- Slide 11: Timeline -->
+        <div class="slide">
+            <div class="logo">ICGC</div>
+            <div class="slide-header">
+                <h1>Planificació</h1>
+                <div class="subtitle">5 fases en 20 mesos</div>
+            </div>
+            <div class="slide-content">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-phase">Fase 1</div>
+                        <div class="timeline-duration">3 mesos</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-phase">Fase 2</div>
+                        <div class="timeline-duration">5 mesos</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-phase">Fase 3</div>
+                        <div class="timeline-duration">6 mesos</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-phase">Fase 4</div>
+                        <div class="timeline-duration">3 mesos</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-phase">Fase 5</div>
+                        <div class="timeline-duration">3 mesos</div>
+                    </div>
+                </div>
+                <div class="data-grid" style="margin-top: 50px;">
+                    <div class="data-item">
+                        <div class="label">📊 Adquisició<br>dades</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="label">⚙️ Models<br>matemàtics</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="label">💻 Desenvolupament<br>visor</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="label">✅ Validació<br>i testing</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="label">📚 Documentació<br>i difusió</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">11 / 12</div>
+        </div>
+
+        <!-- Slide 12: Impacte -->
+        <div class="slide">
+            <div class="logo">ICGC</div>
+            <div class="slide-header">
+                <h1>Impacte Esperat</h1>
+                <div class="subtitle">Valor per a múltiples àmbits</div>
+            </div>
+            <div class="slide-content">
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <div class="icon">🔬</div>
+                        <h4>Científic</h4>
+                        <p>Metodologia replicable i base per investigació interdisciplinària</p>
+                    </div>
+                    <div class="impact-card">
+                        <div class="icon">🏛️</div>
+                        <h4>Institucional</h4>
+                        <p>Suport a planificació territorial i polítiques climàtiques</p>
+                    </div>
+                    <div class="impact-card">
+                        <div class="icon">👥</div>
+                        <h4>Social</h4>
+                        <p>Consciència ciutadana i transparència en decisions</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 50px;">
+                    <div class="stats-container">
+                        <div class="stat-box">
+                            <span class="stat-number">🇪🇺</span>
+                            <div class="stat-label">Referent europeu<br>en dades obertes</div>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number">🌍</span>
+                            <div class="stat-label">Metodologia<br>replicable</div>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number">📖</span>
+                            <div class="stat-label">Codi i dades<br>obertes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">12 / 12</div>
+        </div>
+
+        <!-- Slide 13: Interacció d'indicadors -->
+        <div class="slide">
+            <div class="logo">ICGC</div>
+            <div class="slide-header">
+                <h1>Integració d'Indicadors</h1>
+                <div class="subtitle">Com interactuen entre ells</div>
+            </div>
+            <div class="slide-content">
+                <div class="icon-large">🔗</div>
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <div class="formula-box">
+                        <strong>Índex de Resiliència Territorial (IRT)</strong><br><br>
+                        IRT = (IEP × IRHP) / (IVTI × IVI × IVG)
+                    </div>
+                </div>
+                <div class="diagram-container">
+                    <div class="card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                        <h3>➕ Factors Positius</h3>
+                        <p><strong>IEP alt:</strong> Equilibri territorial<br>
+                        <strong>IRHP alt:</strong> Bona retenció<br>
+                        → <span class="highlight">RESILIÈNCIA ALTA</span></p>
+                    </div>
+                    <div class="card" style="background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);">
+                        <h3>➖ Factors Negatius</h3>
+                        <p><strong>IVTI alt:</strong> Creixement urbà<br>
+                        <strong>IVI alt:</strong> Risc inundació<br>
+                        → <span class="highlight">VULNERABILITAT ALTA</span></p>
+                    </div>
+                </div>
+                <div style="margin-top: 30px; padding: 25px; background: #fff3cd; border-radius: 10px; border-left: 5px solid #ffc107;">
+                    <strong>💡 Exemple d'interacció:</strong>
+                    <p style="margin-top: 10px; line-height: 1.8;">
+                        Zona amb <strong>IEP baix</strong> (molt urbanitzada) + <strong>IVTI alt</strong> (creixement ràpid) + <strong>IRHP baix</strong> (poca retenció) + <strong>IVI alt</strong> (prop del riu)
+                        <br>→ <span style="color: #dc3545; font-weight: 700;">⚠️ ZONA D'ATENCIÓ PRIORITÀRIA</span>
+                    </p>
+                </div>
+            </div>
+            <div class="slide-number">13 / 15</div>
+        </div>
+
+        <!-- Slide 14: Matriu de decisió -->
+        <div class="slide">
+            <div class="logo">ICGC</div>
+            <div class="slide-header">
+                <h1>Matriu de Decisió</h1>
+                <div class="subtitle">Escenaris combinats i actuacions</div>
+            </div>
+            <div class="slide-content">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.95em;">
+                    <thead style="background: #2a5298; color: white;">
+                        <tr>
+                            <th style="padding: 15px; text-align: left;">Escenari</th>
+                            <th style="padding: 15px;">IEP</th>
+                            <th style="padding: 15px;">IRHP</th>
+                            <th style="padding: 15px;">IVI</th>
+                            <th style="padding: 15px; text-align: left;">Actuació recomanada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #d4edda;">
+                            <td style="padding: 15px; border-bottom: 1px solid #ddd;"><strong>🟢 Zona resilient</strong></td>
+                            <td style="padding: 15px; border-bottom: 1px solid #ddd; text-align: center;">Alt</td>
+                            <td style="padding: 15px; border-bottom: 1px solid #ddd; text-align: center;">Alt</td>
+                            <td style="padding: 15px; border-bottom: 1px solid #ddd; text-align: center;">Baix</td>
+                            <td style="padding: 15px; border-bottom: 1px solid #ddd;">Conservació i protecció</td>
+                        </tr>
+                        <tr style="background: #fff3cd;">
+                            <td style="padding: 15px; border-bottom: 1px solid #ddd;"><strong>🟡 Zona en transició</strong></td>
+                            <td style="padding: 15px; border-bottom: 1px solid #ddd; text-align: center;">Mitjà</td>
+                            <td style="padding: 15px; border-bottom: 1px solid #ddd; text-align: center;">Mitjà</td>
+                            <td style="padding: 15px; border-bottom: 1px solid #ddd; text-align: center;">Mitjà</td>
+                            <td style="padding: 15px; border-bottom: 1px solid #ddd;">Infraestructura verda + drenatge sostenible</td>
+                        </tr>
+                        <tr style="background: #f8d7da;">
+                            <td style="padding: 15px; border-bottom: 1px solid #ddd;"><strong>🔴 Zona crítica</strong></td>
+                            <td style="padding: 15px; border-bottom: 1px solid #ddd; text-align: center;">Baix</td>
+                            <td style="padding: 15px; border-bottom: 1px solid #ddd; text-align: center;">Baix</td>
+                            <td style="padding: 15px; border-bottom: 1px solid #ddd; text-align: center;">Alt</td>
+                            <td style="padding: 15px; border-bottom: 1px solid #ddd;">Intervenció urgent: desimpermeabilització</td>
+                        </tr>
+                        <tr style="background: #e7e7ff;">
+                            <td style="padding: 15px;"><strong>🔵 Creixement sostenible</strong></td>
+                            <td style="padding: 15px; text-align: center;">Alt</td>
+                            <td style="padding: 15px; text-align: center;">Alt</td>
+                            <td style="padding: 15px; text-align: center;">Baix</td>
+                            <td style="padding: 15px;">Àrea favorable per desenvolupament controlat</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="margin-top: 30px; text-align: center;">
+                    <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <h3>🎯 Valor afegit de la integració</h3>
+                        <p>La combinació d'indicadors permet <strong>prioritzar inversions</strong>, <strong>planificar actuacions</strong> i <strong>predir impactes</strong> de forma més precisa que amb un sol indicador</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">14 / 15</div>
+        </div>
+
+        <!-- Slide 15: Visualització integrada -->
+        <div class="slide">
+            <div class="logo">ICGC</div>
+            <div class="slide-header">
+                <h1>Visualització al Visor</h1>
+                <div class="subtitle">Com es mostrarà la informació integrada</div>
+            </div>
+            <div class="slide-content">
+                <div class="diagram-container" style="margin-bottom: 30px;">
+                    <div class="card">
+                        <h3>🗺️ Mapa principal</h3>
+                        <p>• Capa IRT (resiliència global)<br>
+                        • Gradient de colors<br>
+                        • Zones prioritàries destacades</p>
+                    </div>
+                    <div class="card">
+                        <h3>📊 Panell lateral</h3>
+                        <p>• Gràfic radar amb tots els indicadors<br>
+                        • Comparativa temporal<br>
+                        • Ranking de zones</p>
+                    </div>
+                    <div class="card">
+                        <h3>🔍 Click en mapa</h3>
+                        <p>• Popup amb tots els valors<br>
+                        • Interpretació automàtica<br>
+                        • Recomanacions</p>
+                    </div>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 15px; border: 3px solid #2a5298;">
+                    <h3 style="color: #2a5298; margin-bottom: 20px; text-align: center;">Funcionalitats d'anàlisi avançada</h3>
+                    <div class="data-grid">
+                        <div class="data-item">
+                            <div class="icon">📈</div>
+                            <div class="label">Simulació<br>escenaris</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="icon">⚖️</div>
+                            <div class="label">Comparació<br>zones</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="icon">📅</div>
+                            <div class="label">Evolució<br>temporal</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="icon">🎯</div>
+                            <div class="label">Anàlisi<br>multi-criteri</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="icon">📥</div>
+                            <div class="label">Exportació<br>informes</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="icon">🔔</div>
+                            <div class="label">Alertes<br>automàtiques</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">15 / 15</div>
+        </div>
+
+        <!-- Slide 16: Tancament -->
+        <div class="slide cover-slide">
+            <div class="icon-large">✨</div>
+            <h1>GeoClimaCat</h1>
+            <div class="subtitle">Catalunya resilient: un mapa viu del territori i el clima</div>
+            <div class="description" style="margin-top: 50px;">
+                Una eina de <span class="highlight">coneixement</span>, <span class="highlight">planificació</span> i <span class="highlight">consciència col·lectiva</span>
+            </div>
+            <div style="margin-top: 60px; font-size: 1.2em;">
+                <strong>Institut Cartogràfic i Geològic de Catalunya</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">◀ Anterior</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Següent ▶</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+
+            // Update button states
+            document.getElementById('prevBtn').style.opacity = currentSlide === 0 ? '0.5' : '1';
+            document.getElementById('nextBtn').style.opacity = currentSlide === totalSlides - 1 ? '0.5' : '1';
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight' || event.key === ' ') {
+                changeSlide(1);
+            }
+        });
+
+        // Touch/swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', function(event) {
+            touchStartX = event.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', function(event) {
+            touchEndX = event.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                changeSlide(1);
+            }
+            if (touchEndX > touchStartX + 50) {
+                changeSlide(-1);
+            }
+        }
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
